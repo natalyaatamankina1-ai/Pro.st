@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .box {
+    width: 100px;
+    height: 100px;
+    background: red;
+    animation: move 2s linear infinite;
+  }
+  @keyframes move {
+    from { transform: translateX(0); }
+    to { transform: translateX(200px); }
+  }
+</style>
+</head>
+<body>
+  <div class="box" id="b1"></div>
+  <div class="box" id="b2" style="animation-play-state: paused; animation-delay: -1000ms;"></div>
+</body>
+</html>

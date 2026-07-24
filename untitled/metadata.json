@@ -1,0 +1,6 @@
+{
+  "name": "Schema Builder",
+  "description": "A node-based scheme editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

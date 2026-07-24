@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 1.5s ease-in-out infinite;
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-soft: bounce-soft 2s infinite;
+  --animate-heartbeat: heartbeat 1.5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px currentColor); }
+    50% { opacity: .7; filter: drop-shadow(0 0 10px currentColor); }
+  }
+
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+    50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+}
+
+.bg-rainbow {
+  background: linear-gradient(
+    135deg,
+    #ff5e5e 0%,
+    #ffb152 16%,
+    #ffe156 33%,
+    #53e28c 50%,
+    #4da5ff 66%,
+    #986cff 83%,
+    #ff71ce 100%
+  );
+}
+
+.text-rainbow {
+  background: linear-gradient(
+    135deg,
+    #ff5e5e 0%,
+    #ffb152 16%,
+    #ffe156 33%,
+    #53e28c 50%,
+    #4da5ff 66%,
+    #986cff 83%,
+    #ff71ce 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.react-flow__edge.animated-reverse .react-flow__edge-path {
+  animation-direction: reverse !important;
+}
+
+.react-flow__edge.animated-fast .react-flow__edge-path {
+  animation-duration: 0.2s !important;
+}
+
+.react-flow__edge.animated-slow .react-flow__edge-path {
+  animation-duration: 1.5s !important;
+}
+
+.react-flow__edge.animated-pulse .react-flow__edge-path {
+  stroke-dasharray: none !important;
+  animation: pulse-edge 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+@keyframes pulse-edge {
+  0%, 100% {
+    opacity: 1;
+    stroke-width: var(--edge-stroke-width, 2);
+  }
+  50% {
+    opacity: 0.3;
+    stroke-width: calc(var(--edge-stroke-width, 2) * 1.5);
+  }
+}
