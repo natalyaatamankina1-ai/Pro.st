@@ -7,12 +7,16 @@ This folder hosts the icon sets used by the [Pro.st visual builder](https://gith
 | File | Contents |
 |---|---|
 | `manifest.json` | Version + file list + upstream lucide base URL. Bump `version` when updating any file. |
-| `catalog.json.gz64` | Icon catalog: 25 categories, 1920 entries `[PascalName, categoryId, label, ruAliases, enAliases]` + `kebabs` name map. Gzipped + base64. |
+| `catalog.part1.json.gz64` | Icon catalog, part 1: 25 categories, `kebabs` name map, entries 1–640 (`[PascalName, categoryId, label, ruAliases, enAliases]`). Gzipped + base64. |
+| `catalog.part2.json.gz64` | Icon catalog, part 2: entries 641–1280. |
+| `catalog.part3.json.gz64` | Icon catalog, part 3: entries 1281–1920. |
 | `brands.json` | Inner SVG markup for 17 brand logos removed from lucide v1.x (Chrome, Figma, Github, ...). |
 | `studio-icons.json` | Inner SVG markup for the 126-icon curated set used by the video studio. |
 
 Icon bodies for all lucide icons are fetched on demand from the official repo:
 `https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/<kebab>.svg`
+
+The app first tries `raw.githubusercontent.com`; if unreachable it falls back to the server-side proxy route `/api/icon-assets/[file]` (see `src/lib/remoteIcons.ts`).
 
 ## Updating
 

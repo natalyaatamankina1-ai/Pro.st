@@ -1,9 +1,29 @@
 {
   "version": 1,
   "files": {
-    "catalog": { "encoding": "gz64", "parts": ["catalog.json.gz64"] },
-    "brands": { "encoding": "json", "parts": ["brands.json"] },
-    "studio": { "encoding": "json", "parts": ["studio-icons.json"] }
+    "catalog": {
+      "encoding": "gz64",
+      "parts": [
+        "catalog.part1.json.gz64",
+        "catalog.part2.json.gz64",
+        "catalog.part3.json.gz64"
+      ]
+    },
+    "brands": {
+      "encoding": "json",
+      "parts": [
+        "brands.json"
+      ]
+    },
+    "studio": {
+      "encoding": "json",
+      "parts": [
+        "studio-icons.json"
+      ]
+    }
   },
-  "lucide": { "base": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons", "ext": "svg" }
+  "lucide": {
+    "base": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons",
+    "ext": "svg"
+  }
 }
