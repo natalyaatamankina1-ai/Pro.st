@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "files": {
+    "catalog": { "encoding": "gz64", "parts": ["catalog.json.gz64"] },
+    "icons": { "encoding": "gz64", "parts": ["icons.part1.json.gz64", "icons.part2.json.gz64"] },
+    "studio": { "encoding": "json", "parts": ["studio-icons.json"] }
+  }
+}
