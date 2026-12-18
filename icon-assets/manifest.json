@@ -2,8 +2,9 @@
   "version": 1,
   "files": {
     "catalog": {
-      "encoding": "gz64",
+      "encoding": "gz64-json-fragments",
       "parts": [
+        "catalog.part0.json.gz64",
         "catalog.part1.json.gz64",
         "catalog.part2.json.gz64",
         "catalog.part3.json.gz64"
