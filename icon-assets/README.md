@@ -1,6 +1,8 @@
 # Pro.st — Icon Assets (runtime)
 
-This folder hosts the icon sets used by the [Pro.st visual builder](https://github.com/natalyaatamankina1-ai/Pro.st). The app downloads them at runtime and caches them in `localStorage` — **no icon data ships inside the app bundle**.
+This folder hosts the icon sets used by the [Pro.st visual builder](https://github.com/natalyaatamankina1-ai/Pro.st). The app downloads them at runtime and caches them in `localStorage` — **no picker icon data ships inside the app bundle**.
+
+**Scope:** ONLY the icon sets the end user picks from the IconPicker list while building flowchart schemas (the schema-builder "Icon" block). Everything else — app UI icons, the video-studio set (`src/components/video-studio/iconRegistry.ts`), toolbar glyphs, etc. — is bundled in the app code and never lives here.
 
 ## Files
 
@@ -11,8 +13,7 @@ This folder hosts the icon sets used by the [Pro.st visual builder](https://gith
 | `catalog.part1.json.gz64` | Catalog entries 1–640: `[PascalName, categoryId, label, ruAliases, enAliases]`. |
 | `catalog.part2.json.gz64` | Catalog entries 641–1280. |
 | `catalog.part3.json.gz64` | Catalog entries 1281–1920. |
-| `brands.json` | Inner SVG markup for 17 brand logos removed from lucide v1.x (Chrome, Figma, Github, ...). |
-| `studio-icons.json` | Inner SVG markup for the 126-icon curated set used by the video studio. |
+| `brands.json` | Inner SVG markup for 17 brand logos that are part of the picker catalog (removed from lucide v1.x: Chrome, Figma, Github, ...). |
 
 All catalog parts are gzip + base64 JSON fragments (`{version, categories?, kebabOverrides?, catalog?[]}`) — the loader decodes each part and merges: catalog arrays concatenate, categories/kebabOverrides are taken from any fragment that has them.
 
